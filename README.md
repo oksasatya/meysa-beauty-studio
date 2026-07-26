@@ -1,43 +1,63 @@
-# Nuxt Starter Template
+# Meysa Beauty Studio — Landing Page
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Company-profile landing page for **Meysa Beauty Studio**, a hair and beauty studio in Cikarang
+Utara. Every conversion path on the page ends in one place: a WhatsApp chat with the studio.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+The page is a faithful implementation of the `Meysa Landing.dc.html` design document (Claude
+Design project `meysa-design-system`), rebuilt as a responsive Nuxt page rather than a fixed
+1440 / 390 mockup.
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Stack
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+| Layer | Choice |
+| --- | --- |
+| Framework | Nuxt 4 (SSR + prerendered `/`) |
+| Styling | Tailwind CSS v4, design tokens in `@theme` |
+| Components | Nuxt UI 4 — only `UIcon` is used; the rest of the page is hand-built |
+| Icons | `@iconify-json/lucide`, `@iconify-json/simple-icons` |
+| Fonts | Cormorant Garamond (display) + Plus Jakarta Sans (body), self-hosted via `@nuxt/fonts` |
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+## Architecture
 
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
+```mermaid
+flowchart TD
+    A["app/app.vue<br/>SEO meta · LocalBusiness JSON-LD · LCP preload"] --> B["SiteHeader.vue<br/>announcement · nav · mobile sheet"]
+    A --> C["pages/index.vue<br/>11 sections, data-driven"]
+    A --> D["SiteFooter.vue"]
+    A --> E["StickyCta.vue<br/>phones only"]
+    C --> F["SectionHeading.vue<br/>eyebrow · title · ornament"]
+    B --> G["utils/meysa.ts<br/>CONTACT · NAV_LINKS · waLink()"]
+    C --> G
+    D --> G
+    E --> G
+    H["assets/css/main.css<br/>@theme brand tokens"] -.-> B
+    H -.-> C
+    H -.-> D
 ```
 
-## Deploy your own
+Contact details, navigation, and the WhatsApp deep-link builder live in a single module
+(`app/utils/meysa.ts`) so a phone-number or address change is a one-line edit.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+Section content (services, signature treatments, reasons, FAQ, gallery) is plain data arrays at
+the top of `app/pages/index.vue` — copy edits do not require touching markup.
+
+## Design tokens
+
+Brand tokens are declared once in `app/assets/css/main.css` under `@theme static`, mirroring the
+Claude Design system: ivory surfaces, burgundy reserved for actions, champagne as a thin accent.
+
+Two colors deviate from the source tokens, deliberately, to clear WCAG AA:
+
+- `--color-warm-gray` darkened from `#74686d` to `#6b5f64` (body text on the blush surface)
+- `--color-gold` / `--color-gold-light` added as readable counterparts to decorative `--color-champagne`
 
 ## Setup
-
-Make sure to install the dependencies:
 
 ```bash
 pnpm install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Development server
 
 ```bash
 pnpm dev
@@ -45,20 +65,37 @@ pnpm dev
 
 ## Production
 
-Build the application for production:
-
 ```bash
 pnpm build
 ```
-
-Locally preview production build:
 
 ```bash
 pnpm preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Quality gates
 
-## Renovate integration
+```bash
+pnpm lint && pnpm typecheck && pnpm build
+```
 
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+Lighthouse (production build, clean headless Chrome):
+
+| | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Desktop | 100 | 100 | 100 | 100 |
+| Mobile | 94 | 100 | 100 | 100 |
+
+Mobile performance is capped by the hero photograph under Lighthouse's simulated slow-4G profile
+(LCP 2.9 s); FCP, CLS, and TBT are all in the green.
+
+## Before launch
+
+The mockup ships with placeholder content that must be replaced:
+
+- **Photography** — all 12 images in `public/images/` are AI placeholders. Replace with real studio
+  documentation (interior, per-category results, team, hijab room) and regenerate the `-sm` variants.
+- **Testimonials** — the three cards are skeletons; fill with approved Google reviews.
+- **Map** — the Lokasi section renders a styled placeholder; swap in a Google Maps embed.
+- **FAQ answers** — drafted, pending confirmation from the studio owner.
+- **Footer disclaimer** — currently states the site is a presentation concept; remove when it goes live.

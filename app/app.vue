@@ -1,77 +1,70 @@
-<script setup>
-useHead({
-  meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
-  ],
-  link: [
-    { rel: 'icon', href: '/favicon.ico' }
-  ],
-  htmlAttrs: {
-    lang: 'en'
-  }
-})
+<script setup lang="ts">
+const title = 'Meysa Beauty Studio — Perawatan Rambut, Wajah & Tubuh di Cikarang Utara'
+const description = 'Beauty studio di Cikarang Utara untuk hair coloring, hair treatment, facial, body spa, make up, lash dan brow. Tersedia ruang hijab. Buka setiap hari 10.00–21.00 — reservasi via WhatsApp.'
 
-const title = 'Nuxt Starter Template'
-const description = 'A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours.'
+useHead({
+  htmlAttrs: { lang: 'id' },
+  link: [
+    { rel: 'icon', href: '/favicon.ico' },
+    // Hero photo is the LCP element — start it alongside the stylesheet, not after it.
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/images/hero.webp',
+      imagesrcset: '/images/hero-sm.webp 500w, /images/hero.webp 1000w',
+      imagesizes: '(min-width: 1024px) 475px, 100vw',
+      fetchpriority: 'high'
+    }
+  ],
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BeautySalon',
+      'name': 'Meysa Beauty Studio',
+      'description': description,
+      'image': '/images/hero.webp',
+      'telephone': `+${WHATSAPP_NUMBER}`,
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': 'Jl. Kedasih Raya No.110',
+        'addressLocality': 'Cikarang Utara',
+        'addressRegion': 'Jawa Barat',
+        'postalCode': '17530',
+        'addressCountry': 'ID'
+      },
+      'openingHoursSpecification': [{
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        'opens': '10:00',
+        'closes': '21:00'
+      }],
+      'sameAs': [CONTACT.instagramUrl]
+    })
+  }]
+})
 
 useSeoMeta({
   title,
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
+  ogType: 'website',
+  ogLocale: 'id_ID',
+  ogImage: '/images/hero.webp',
   twitterCard: 'summary_large_image'
 })
 </script>
 
 <template>
-  <UApp>
-    <UHeader>
-      <template #left>
-        <NuxtLink to="/">
-          <AppLogo class="w-auto h-6 shrink-0" />
-        </NuxtLink>
+  <div class="pb-[68px] lg:pb-0">
+    <SiteHeader />
 
-        <TemplateMenu />
-      </template>
-
-      <template #right>
-        <UColorModeButton />
-
-        <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
-      </template>
-    </UHeader>
-
-    <UMain>
+    <main>
       <NuxtPage />
-    </UMain>
+    </main>
 
-    <USeparator icon="i-simple-icons-nuxtdotjs" />
-
-    <UFooter>
-      <template #left>
-        <p class="text-sm text-muted">
-          Built with Nuxt UI • © {{ new Date().getFullYear() }}
-        </p>
-      </template>
-
-      <template #right>
-        <UButton
-          to="https://github.com/nuxt-ui-templates/starter"
-          target="_blank"
-          icon="i-simple-icons-github"
-          aria-label="GitHub"
-          color="neutral"
-          variant="ghost"
-        />
-      </template>
-    </UFooter>
-  </UApp>
+    <SiteFooter />
+    <StickyCta />
+  </div>
 </template>

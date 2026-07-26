@@ -1,18 +1,82 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/**
+ * Meysa Beauty Studio design tokens.
+ * Mirrors the `_ds/meysa-design-system` token set: warm ivory surfaces,
+ * burgundy reserved for actions, champagne as a thin accent only.
+ */
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
-  --color-green-50: #EFFDF5;
-  --color-green-100: #D9FBE8;
-  --color-green-200: #B3F5D1;
-  --color-green-300: #75EDAE;
-  --color-green-400: #00DC82;
-  --color-green-500: #00C16A;
-  --color-green-600: #00A155;
-  --color-green-700: #007F45;
-  --color-green-800: #016538;
-  --color-green-900: #0A5331;
-  --color-green-950: #052E16;
+  /* Brand scale — drives the Nuxt UI `primary` color */
+  --color-burgundy-50: #fbf4f5;
+  --color-burgundy-100: #f6e7ea;
+  --color-burgundy-200: #ebccd3;
+  --color-burgundy-300: #dba5b1;
+  --color-burgundy-400: #c5748a;
+  --color-burgundy-500: #a94e67;
+  --color-burgundy-600: #8c3550;
+  --color-burgundy-700: #6b2333;
+  --color-burgundy-800: #511925;
+  --color-burgundy-900: #3e141d;
+  --color-burgundy-950: #250b11;
+
+  /* Base palette */
+  --color-burgundy: #6b2333;
+  --color-burgundy-deep: #511925;
+  --color-rose: #c88f99;
+  --color-blush: #f1e4e4;
+  --color-champagne: #c5a369;
+  --color-ivory: #f8f4f1;
+  --color-soft-white: #fffdfc;
+  --color-charcoal: #251f22;
+  /* Design system ships #74686d; darkened to clear 4.5:1 on the blush surface. */
+  --color-warm-gray: #6b5f64;
+  --color-taupe: #dfd3cf;
+  /* Champagne is decorative only — these are its readable counterparts for text. */
+  --color-gold: #9c7c38;
+  --color-gold-light: #e0c48d;
+
+  /* Soft, feminine curves; pills (rounded-full) for actions */
+  --radius-soft: 10px;
+  --radius-card: 16px;
+  --radius-hero: 24px;
+
+  /* Warm burgundy-tinted shadows — never gray-blue */
+  --shadow-soft-sm: 0 2px 8px rgb(107 35 51 / 0.06);
+  --shadow-soft-md: 0 8px 24px rgb(107 35 51 / 0.1);
+  --shadow-soft-lg: 0 20px 48px rgb(107 35 51 / 0.14);
+
+  /* Motion — soft ease-out, no bounce */
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Unlayered, so it wins over both Tailwind's and Nuxt UI's base layers. */
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-blush);
+  color: var(--color-burgundy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

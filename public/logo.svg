@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <rect width="1200" height="300" fill="none"/>
+  <g transform="translate(70,52)" fill="none" stroke="#A75B66" stroke-width="10" stroke-linecap="round">
+    <path d="M25 120 C65 45, 115 35, 160 70"/>
+    <path d="M42 145 C88 88, 132 82, 178 104"/>
+    <path d="M60 168 C100 130, 140 128, 188 142"/>
+  </g>
+  <text x="300" y="155" font-family="Georgia, 'Times New Roman', serif"
+        font-size="112" letter-spacing="8" fill="#2B2025">MEYSA</text>
+  <text x="305" y="215" font-family="Arial, Helvetica, sans-serif"
+        font-size="28" letter-spacing="14" fill="#7E6A70">BEAUTY STUDIO</text>
+</svg>
